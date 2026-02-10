@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Test resolución pantalla</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #111;
+    overflow: auto;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(20, 267px); /* 20 columnas = 5340px */
+    grid-template-rows: repeat(12, 267px);    /* 12 filas = 3204px */
+    width: 5340px;
+    height: 3204px;
+  }
+
+  .cell {
+    width: 267.3473px;
+    height: 267.3473px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    border: 2px solid #000;
+  }
+</style>
+</head>
+<body>
+
+<div class="grid" id="grid"></div>
+
+<script>
+  const colors = [
+    "#ff00ff", // fucsia
+    "#8000ff", // morado
+    "#000000", // negro
+    "#ff0000", // rojo
+    "#00ff00", // verde
+    "#0000ff", // azul
+    "#ffff00", // amarillo
+    "#00ffff", // cian
+    "#ff8800", // naranja
+    "#00ff88", // menta
+    "#ff0088", // rosa
+    "#8888ff", // lila
+    "#ffffff", // blanco
+    "#444444", // gris
+  ];
+
+  const grid = document.getElementById("grid");
+  const total = 20 * 12; // 240 cuadros
+
+  for (let i = 1; i <= total; i++) {
+    const div = document.createElement("div");
+    div.className = "cell";
+    div.style.background = colors[i % colors.length];
+    div.innerText = i;
+    grid.appendChild(div);
+  }
+</script>
+
+</body>
+</html>
